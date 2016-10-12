@@ -54,7 +54,7 @@ Notes:
 * BitBake requires Python 3.4+.
 * The python3 package is required for the correct alternatives setting.
 
-###### Setup Sudo
+### Setup Sudo
 
 Isar requires sudo permissions to work with chroot and multistrap, to add them use the following steps:
 ```
@@ -66,14 +66,14 @@ In the editor, allow the current user to run sudo without a password, e.g.:
 ```
 Replace _<user>_ with your user name. Use the tab character between and parameters.
 
-###### Check out Isar
+### Check out Isar
 
 Clone isar repository:
 ```
 $ git clone http://github.com/ilbers/isar.git
 ```
 
-###### Initialize the Build Directory
+### Initialize the Build Directory
 
 To initialize isar build directory run the following commands:
 ```
@@ -82,7 +82,7 @@ To initialize isar build directory run the following commands:
 ```
 _../build_ is the build directory.
 
-###### Build Isar
+### Build Isar
 
 The following command will produce _isar-image-base_ images for both machines:
 ```
@@ -98,23 +98,23 @@ To build just for one target, pass only its name to bitbake.
 
 ## Terms and Definitions
 
-###### Chroot
+### Chroot
 
 chroot runs a command with a specified root directory. Please refer to GNU coreutils online help: <http://www.gnu.org/software/coreutils/> for more information.
 
-###### QEMU
+### QEMU
 
 QEMU is a generic and open source machine emulator and virtualizer. Please refer to origin page <http://wiki.qemu.org/Main_Page> for more information.
 
-###### Debian
+### Debian
 
 Debian is a free operating system for your machine. Please refer to origin page <https://www.debian.org/index.en.html> for more information.
 
-###### APT
+### APT
 
 APT (for Advanced Package Tool) is a set of tools for managing Debian packages, and therefore the applications installed on your Debian system. Please refer to origin page <https://wiki.debian.org/Apt> for more information.
 
-###### BitBake
+### BitBake
 
 BitBake is a generic task execution engine that allows shell and Python tasks to be run efficiently and in parallel while working within complex inter-task dependency constraints. Please refer to user manual page <https://www.yoctoproject.org/docs/1.6/bitbake-user-manual/bitbake-user-manual.html> for more information.
 
@@ -124,23 +124,23 @@ BitBake is a generic task execution engine that allows shell and Python tasks to
 
 Isar workflow can be split into the following stages:
  
-###### Generation of  Buildchroot Filesystem
+### Generation of  Buildchroot Filesystem
 
 This filesystem is used as build environment to compile custom packages. It is generated using APT binaries repository, selected by user in configuration file. Please refer to distro configuration chapter for more information.
 
-###### Custom Package Compilation
+### Custom Package Compilation
 
 During this stage isar processes all the custom packages selected by user and generates binary _*.deb_ packages. Please refer to custom packages compilation section for more information.
 
-###### Generation of Basic Target Filesystem
+### Generation of Basic Target Filesystem
 
 This filesystem is generated in the manner as buildchroot using APT binaries repository. Please refer to distro configuration chapter for more information.
 
-###### Install Custom Packages
+### Install Custom Packages
 
 At this stage isar populates target filesystem by custom packages, that were built in previous stages.
 
-###### Target Image Packaging
+### Target Image Packaging
 
 Isar can produce various target filesystem images like ext4 or a complete SD card image. The list of images to produce is set in configuration file, please refer to image type selection section.
 
@@ -149,22 +149,22 @@ Isar can produce various target filesystem images like ext4 or a complete SD car
 ## General Isar Configuration
 
 Isar uses the following configuration files:
- - conf/local.conf
- - conf/bblayers.con
+ - _conf/local.conf_
+ - _conf/bblayers.conf_
  
 In _local.conf_ user defines the list of machines. Then bitbake includes respective configuration files for these machines:
- - conf/multiconfig/${MACHINE}.conf
+ - _conf/multiconfig/${MACHINE}.conf_
 
 In machine config file user defines which distro has to be used for current machine. Then bitbake includes respective distro configuration file:
- - conf/distro/${DISTRO}.conf
+ - _conf/distro/${DISTRO}.conf_
 
-###### bblayers.conf
+### bblayers.conf
 
 This file contains the list of meta layers, where bitbake will search for recipes, classes and configuration files. By default isar includes the following layers:
  - _meta_ - core isar layer which contains basic functionality.
  - _meta-isar_ - demo layer intended to show isar features to user. Also this layer can be re-used to make custom projects.
 
-###### local.conf
+#### local.conf
 
 This file contains variables that will be exported to `bitbake` environment and will be processed in recipes. The default `isar`configuration uses the following variables:
 
