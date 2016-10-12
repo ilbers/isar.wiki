@@ -2,19 +2,19 @@
 
 ## Contents
 
- - [Introduction]()
- - [Getting Started]()
- - [Terms and Definitions]()
- - [How Isar Works]()
- - [General Isar Configuration]()
- - [Isar Distro Configuration]()
- - [Custom Package Compilation]()
- - [Image Type Selection]()
- - [Add a New Distro]()
- - [Add a New Machine]()
- - [Add a New Image]()
- - [Add a New Image Type]()
- - [Add a Custom Application]()
+ - [Introduction](https://github.com/ilbers/isar/wiki/User-Manual#introduction)
+ - [Getting Started](https://github.com/ilbers/isar/wiki/User-Manual#getting-started)
+ - [Terms and Definitions](https://github.com/ilbers/isar/wiki/User-Manual#terms-and-definitions)
+ - [How Isar Works](https://github.com/ilbers/isar/wiki/User-Manual#how-isar-works)
+ - [General Isar Configuration](https://github.com/ilbers/isar/wiki/User-Manual#general-isar-configuration)
+ - [Isar Distro Configuration](https://github.com/ilbers/isar/wiki/User-Manual#isar-distro-configuration)
+ - [Custom Package Compilation](https://github.com/ilbers/isar/wiki/User-Manual#custom-package-compilation-1)
+ - [Image Type Selection](https://github.com/ilbers/isar/wiki/User-Manual#image-type-selection)
+ - [Add a New Distro](https://github.com/ilbers/isar/wiki/User-Manual#add-a-new-distro)
+ - [Add a New Machine](https://github.com/ilbers/isar/wiki/User-Manual#add-a-new-machine)
+ - [Add a New Image](https://github.com/ilbers/isar/wiki/User-Manual#add-a-new-image)
+ - [Add a New Image Type](https://github.com/ilbers/isar/wiki/User-Manual#add-a-new-image-type)
+ - [Add a Custom Application](https://github.com/ilbers/isar/wiki/User-Manual#add-a-custom-application)
 
 ## Introduction
 
