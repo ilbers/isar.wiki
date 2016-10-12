@@ -126,11 +126,11 @@ Isar workflow can be split into the following stages:
  
 ### Generation of  Buildchroot Filesystem
 
-This filesystem is used as build environment to compile custom packages. It is generated using APT binaries repository, selected by user in configuration file. Please refer to distro configuration chapter for more information.
+This filesystem is used as build environment to compile custom packages. It is generated using APT binaries repository, selected by user in configuration file. Please refer to [distro configuration](https://github.com/ilbers/isar/wiki/User-Manual#isar-distro-configuration) chapter for more information.
 
 ### Custom Package Compilation
 
-During this stage isar processes all the custom packages selected by user and generates binary _*.deb_ packages. Please refer to custom packages compilation section for more information.
+During this stage isar processes all the custom packages selected by user and generates binary _*.deb_ packages. Please refer to [custom packages compilation](https://github.com/ilbers/isar/wiki/User-Manual#custom-package-compilation-1) section for more information.
 
 ### Generation of Basic Target Filesystem
 
@@ -142,7 +142,7 @@ At this stage isar populates target filesystem by custom packages, that were bui
 
 ### Target Image Packaging
 
-Isar can produce various target filesystem images like ext4 or a complete SD card image. The list of images to produce is set in configuration file, please refer to image type selection section.
+Isar can produce various target filesystem images like ext4 or a complete SD card image. The list of images to produce is set in configuration file, please refer to [image type selection](https://github.com/ilbers/isar/wiki/User-Manual#image-type-selection) section.
 
 ---
 
