@@ -36,7 +36,7 @@ For demonstration purpose, isar includes support for two machines:
 
 The steps below describes how to build default isar configuration:
 
-#### Install Host Tools
+### Install Host Tools
 
 Install the following packages:
 ```
