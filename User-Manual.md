@@ -164,19 +164,19 @@ This file contains the list of meta layers, where bitbake will search for recipe
  - _meta_ - core isar layer which contains basic functionality.
  - _meta-isar_ - demo layer intended to show isar features to user. Also this layer can be re-used to make custom projects.
 
-#### local.conf
+### local.conf
 
-This file contains variables that will be exported to `bitbake` environment and will be processed in recipes. The default `isar`configuration uses the following variables:
+This file contains variables that will be exported to bitbake environment and will be processed in recipes. The default isarconfiguration uses the following variables:
 
  - `BBMULTICONFIG` - list of the machines to include the respective configuration files. If this option is omitted, user has to manually define the pair `MACHINE`/`DISTRO` for specific target.
  - `IMAGE_INSTALL` - list of custom packages to build and install to target image, please refer to relative chapter for more information.
- - `BB_NUMBER_THREADS` - number of `bitbake` jobs that can be run in parallel. Please set this option according your host CPU cores number.
+ - `BB_NUMBER_THREADS` - number of bitbake jobs that can be run in parallel. Please set this option according your host CPU cores number.
 
 ---
 
 ## Isar Distro Configuration
 
-In `isar` each machine can use its specific Linux distro to generate `buildchroot` and target filesystem. By default, `isar` provides configuration files for the following distros:
+In isar each machine can use its specific Linux distro to generate buildchroot and target filesystem. By default, isar provides configuration files for the following distros:
  - debian-wheezy
  - raspbian-stable
 
@@ -189,19 +189,19 @@ DISTRO = "distro-name"
 
 ## Custom Package Compilation
 
-`Isar` provides possibility to compile and install custom packages. Current version support only building `deb` packages using `dpkg-buildpackage`, so the origin sources should contain `debian` folder with necessary meta information. To add new package to image, it needs the following:
- - Create package recipe and put it in your `isar` layer.
- - Append `IMAGE_INSTALL` variable by this recipe name. If this package should be included for all the machines - put `IMAGE_INSTALL` to `local.conf` file. If you want to include this package for specific machine - put it to your machine configuration file.
+Isar provides possibility to compile and install custom packages. Current version support only building deb packages using dpkg-buildpackage, so the origin sources should contain debian folder with necessary meta information. To add new package to image, it needs the following:
+ - Create package recipe and put it in your isar layer.
+ - Append `IMAGE_INSTALL` variable by this recipe name. If this package should be included for all the machines - put `IMAGE_INSTALL` to _local.conf_ file. If you want to include this package for specific machine - put it to your machine configuration file.
 
-Please refer to `add custom application` section for more information about recipe payload.
+Please refer to [add custom application](https://github.com/ilbers/isar/wiki/User-Manual#add-a-custom-application) section for more information about recipe payload.
 
 ---
 
 ## Image Type Selection
 
-`Isar` can generate various images types for specific machine. There is a `IMAGE_TYPE` variable which contains the list of image type. The default `Isar` implementation supports the following types:
- - `ext4` - raw ext4-filesystem image (default option for `qemuarm` machine).
- - `rpi-sdimg` - raspberry pi SD card image (default option for `rpi` machine).
+Isar can generate various images types for specific machine. There is a `IMAGE_TYPE` variable which contains the list of image type. The default isar implementation supports the following types:
+ - _ext4_ - raw ext4-filesystem image (default option for qemuarm machine).
+ - _rpi-sdimg_ - raspberry pi SD card image (default option for rpi machine).
  
 ---
 
@@ -212,7 +212,7 @@ The distro is defined by the set of the following variables:
  - `DISTRO_ARCH` - machine CPU architecture.
  - `DISTRO_COMPONENTS` - repository components like main, contrib, non-free etc.
  - `DISTRO_APT_SOURCE` - repository URL.
- - `DISTRO_CONFIG_SCRIPT` - target filesystem finalization script. This script is called after `multistrap` has unpacked the base system packages. It is designed to finalize filesystem, for example to add `fstab` according to machine hardware configuration. The script should be placed to `files` folder in image recipe folder.
+ - `DISTRO_CONFIG_SCRIPT` - target filesystem finalization script. This script is called after multistrap has unpacked the base system packages. It is designed to finalize filesystem, for example to add fstab according to machine hardware configuration. The script should be placed to files folder in image recipe folder.
 
 Below is an example for Raspbian stable:
 ```
@@ -224,13 +224,13 @@ DISTRO_CONFIG_SCRIPT = "raspbian-configscript.sh"
 ```
 
 To add new distro, user should perform the following steps:
- - Create `distro` folder in your layer:
+ - Create distro folder in your layer:
 
     ```
     $ mkdir meta-user/conf/distro
     ```
 
- - Create `.conf` file in distro folder with the name of your distribution. Isar recommends to name distribution in the following format: `name`-`suite`, for example:
+ - Create _.conf_ file in distro folder with the name of your distribution. Isar recommends to name distribution in the following format: _name_-_suite_, for example:
 
     ```
     debian-wheezy
@@ -243,17 +243,17 @@ To add new distro, user should perform the following steps:
 
 ## Add a New Machine
 
-Each machine in `isar` is described by individual configuration file. This file defines the following variables:
+Each machine in isar is described by individual configuration file. This file defines the following variables:
  - `IMAGE_PREINSTALL` - list of machine-specific packages, that has to be included to image. This variable must include the name of the following packages (if applicable):
-   - `Linux kernel`.
-   - `U-Boot` or other bootloader.
+   - Linux kernel.
+   - U-Boot or other bootloader.
    - Machine-specific firmware.
- - `KERNEL_IMAGE` - the name of kernel binary that it installed to `/boot` folder in target filesystem. This variable is used by `Isar` to extract the kernel binary and put it into the deploy folder. This makes sense for embedded devices, where kernel and root filesystem are written to different flash partitions. This variable is optional.
- - `INITRD_IMAGE` - the name of `ramdisk` binary. The meaning of this variable is similar to `KERNEL_IMAGE`. This variable is optional.
+ - `KERNEL_IMAGE` - the name of kernel binary that it installed to _/boot_ folder in target filesystem. This variable is used by isar to extract the kernel binary and put it into the deploy folder. This makes sense for embedded devices, where kernel and root filesystem are written to different flash partitions. This variable is optional.
+ - `INITRD_IMAGE` - the name of ramdisk binary. The meaning of this variable is similar to `KERNEL_IMAGE`. This variable is optional.
  - `MACHINE_SERIAL` - the name of serial device that will be used for console output.
  - `IMAGE_TYPE` - the type of images to be generated for this machine.
 
-Below is an example of machine configuration file for `Raspberry Pi` baord:
+Below is an example of machine configuration file for raspberry pi baord:
 ```
 IMAGE_PREINSTALL = "linux-image-rpi-rpfv \
                     raspberrypi-bootloader-nokernel"
@@ -264,42 +264,42 @@ IMAGE_TYPE = "rpi-sdimg"
 ```
 
 To add new machine user should perform the following steps:
- - Create `machine` folder in your layer:
+ - Create machine folder in your layer:
 
     ```
     $ mkdir meta-user/conf/machine
     ```
 
- - Create `.conf` file in machine folder with the name of your machine.
+ - Create _.conf_ file in machine folder with the name of your machine.
  - Define in this file variables, that described above in this chapter.
 
 ---
 
 ## Add a New Image
 
-Image in `isar` contains the following artifacts:
+Image in isar contains the following artifacts:
  - Image recipe - describes set of rules how to generate target image.
- - `Multistrap` configuration file - contains information about distro, suite, `APT` source etc.
- - `Multistrap` setup script - performs pre-install filesystem configuration.
- - `Multistrap` config script - performs post-install filesystem configuration.
+ - Multistrap configuration file - contains information about distro, suite, APT source etc.
+ - Multistrap setup script - performs pre-install filesystem configuration.
+ - Multistrap config script - performs post-install filesystem configuration.
 
-In image recipe, the following variable defines the list of packages that will be included to target image: `IMAGE_PREINSTALL`. These packages will be taken from `APT` source.
+In image recipe, the following variable defines the list of packages that will be included to target image: `IMAGE_PREINSTALL`. These packages will be taken from APT source.
 
-The user may use `met-isar/recipes-core-images` as a template for new image recipes creation.
+The user may use _meta-isar/recipes-core-images_ as a template for new image recipes creation.
 
 ---
 
 ## Add a New Image Type
 ###### General Information
-The image recipe in `isar` creates a folder with target root filesystem. The default its location is:
+The image recipe in isar creates a folder with target root filesystem. The default its location is:
 ```
 tmp/work/${IMAGE}/${MACHINE}/rootfs
 ```
-Each image type in `isar` is implemented as a `bitbake` class. The goal of these classes is to pack root filesystem folder to appropriate format.
+Each image type in isar is implemented as a bitbake class. The goal of these classes is to pack root filesystem folder to appropriate format.
 
 ###### Create Custom Image Type
-As already mentioned above, `isar` uses `bitbake`to process tasks. So all the `isar` activity can be represented as an execution of tasks chain. This chain is generated using task dependencies, so the next task in chain requires completion of previous ones.
-The last task of image recipe is `do_populate`, so the class that implement new image type should continue execution from this point. According to bitbake syntax this can be implemented like the following.
+As already mentioned above, isar uses bitbake to process tasks. So all the isar activity can be represented as an execution of tasks chain. This chain is generated using task dependencies, so the next task in chain requires completion of previous ones.
+The last task of image recipe is do_populate, so the class that implement new image type should continue execution from this point. According to bitbake syntax this can be implemented like the following.
 
 Create new class:
 ```
@@ -311,7 +311,7 @@ do_my_image() {
 }
 addtask my_image before do_build after do_populate
 ```
-The content of `do_my_image` function can be implemented in both: `bash` or `python`.
+The content of do_my_image function can be implemented in both: bash or python.
 
 And the in machine configuration file set the following:
 ```
@@ -319,19 +319,19 @@ IMAGE_TYPE = "my-image"
 ```
 
 ###### Reference Classes
-`Isar` contains two image type classes, that can be used for reference:
- - `ext4-img`
- - `rpi-sdimg`
+Isar contains two image type classes, that can be used for reference:
+ - ext4-img
+ - rpi-sdimg
 
 ---
 
 ## Add a Custom Application
 
-Before creating new recipe it's highly recommended to take a look into `bitbake` user manual, that is mentioned in `terms and definitions` section.
+Before creating new recipe it's highly recommended to take a look into bitbake user manual, that is mentioned in [terms and definitions](https://github.com/ilbers/isar/wiki/User-Manual#terms-and-definitions) section.
 
-Current `isar` version supports of building packages in debian format only, so this means that user is responsible for creation of `debian` folder with necessary metadata in application source tree.
+Current isar version supports of building packages in debian format only, so this means that user is responsible for creation of debian folder with necessary metadata in application source tree.
 
-The typical `isar` recipe looks like the following:
+The typical isar recipe looks like the following:
 
 ```
 DESCRIPTION = "Sample application for ISAR"
@@ -352,15 +352,15 @@ inherit dpkg
 The following variables are used in the recipe:
  - `DESCRIPTION` - textual description of the package.
  - `LICENSE` - application license file.
- - `LIC_FILES_CHKSUM` - reference to the license file with its checksum. `Isar` recommends to store license files for your applications into layer your layer folder `meta-user/licenses/`. Then you may reference it in recipe using the following path:
+ - `LIC_FILES_CHKSUM` - reference to the license file with its checksum. Isar recommends to store license files for your applications into layer your layer folder _meta-user/licenses/_. Then you may reference it in recipe using the following path:
 
     ```
     LIC_FILES_CHKSUM = file://${LAYERDIR_isar}/licenses/...
     ```
 This approach will prevent you from having multiple instances of the same license file within layer folder.
  - `PV` - application version.
- - `SRC_URI` - the link where to fetch application source. Please check `bitbake` user manual for supported download formats.
- - `SRC_DIR` - the folder name where application sources will be unpacked. For `git` repository the folder should be set to `git`. Please check `bitbake` user manual for supported download formats.
- - `SRC_REV` - the source code revision to fetch. Please check `bitbake` user manual for supported download formats.
+ - `SRC_URI` - the link where to fetch application source. Please check bitbake user manual for supported download formats.
+ - `SRC_DIR` - the folder name where application sources will be unpacked. For git repository the folder should be set to `git`. Please check bitbake user manual for supported download formats.
+ - `SRC_REV` - the source code revision to fetch. Please check bitbake user manual for supported download formats.
 
-The last line in the example above adds recipe to `isar` work chain.
+The last line in the example above adds recipe to isar work chain.
