@@ -22,19 +22,19 @@ Isar is a set of scripts for building software packages and repeatable generatio
 
 Isar provides:
  - Fast target image generation: About 10 minutes to get base system image for one machine.
- - Use any apt package provider, including open-source communities like `Debian`, `Raspbian`, etc. and proprietary ones created manually.
- - Native compilation: Packages are compiled in `chroot` environment using the same toolchain and libraries that will installed to target filesystem.
+ - Use any apt package provider, including open-source communities like Debian, Raspbian, etc. and proprietary ones created manually.
+ - Native compilation: Packages are compiled in chroot environment using the same toolchain and libraries that will installed to target filesystem.
  - Various examples and demos, that can be quickly re-used for real projects.
 
 ---
 
 ## Getting Started
 
-For demonstration purpose, `isar` includes support for two machines:
+For demonstration purpose, isar includes support for two machines:
  - QEMU ARM
  - Raspberry Pi 1 Model B
 
-The steps below describes how to build default `isar` configuration:
+The steps below describes how to build default isar configuration:
 
 ###### Install Host Tools
 
@@ -56,7 +56,7 @@ Notes:
 
 ###### Setup Sudo
 
-`Isar` requires `sudo` permissions to work with `chroot` and `multistrap`, to add them use the following steps:
+Isar requires sudo permissions to work with chroot and multistrap, to add them use the following steps:
 ```
  # visudo
 ```
@@ -64,27 +64,27 @@ In the editor, allow the current user to run sudo without a password, e.g.:
 ```
  <user>  ALL=NOPASSWD: ALL
 ```
-Replace `<user>` with your user name. Use the tab character between and parameters.
+Replace _<user>_ with your user name. Use the tab character between and parameters.
 
 ###### Check out Isar
 
-Clone `isar` repository:
+Clone isar repository:
 ```
 $ git clone http://github.com/ilbers/isar.git
 ```
 
 ###### Initialize the Build Directory
 
-To initialize `isar` build directory run the following commands:
+To initialize isar build directory run the following commands:
 ```
  $ cd isar
  $ . isar-init-build-env ../build
 ```
-`../build` is the build directory.
+_../build_ is the build directory.
 
 ###### Build Isar
 
-The following command will produce `isar-image-base` images for both machines:
+The following command will produce _isar-image-base_ images for both machines:
 ```
 $ bitbake multiconfig:qemuarm:isar-image-base multiconfig:rpi:isar-image-base
 ```
@@ -92,7 +92,7 @@ Created images are:
 ```
  tmp/deploy/images/isar-image-base-*
 ```
-To build just for one target, pass only its name to `bitbake`.
+To build just for one target, pass only its name to bitbake.
 
 ---
 
@@ -100,7 +100,7 @@ To build just for one target, pass only its name to `bitbake`.
 
 ###### Chroot
 
-`chroot` runs a command with a specified root directory. Please refer to GNU coreutils online help: <http://www.gnu.org/software/coreutils/> for more information.
+chroot runs a command with a specified root directory. Please refer to GNU coreutils online help: <http://www.gnu.org/software/coreutils/> for more information.
 
 ###### QEMU
 
@@ -112,7 +112,7 @@ Debian is a free operating system for your machine. Please refer to origin page 
 
 ###### APT
 
-`APT` (for Advanced Package Tool) is a set of tools for managing Debian packages, and therefore the applications installed on your Debian system. Please refer to origin page <https://wiki.debian.org/Apt> for more information.
+APT (for Advanced Package Tool) is a set of tools for managing Debian packages, and therefore the applications installed on your Debian system. Please refer to origin page <https://wiki.debian.org/Apt> for more information.
 
 ###### BitBake
 
@@ -122,47 +122,47 @@ BitBake is a generic task execution engine that allows shell and Python tasks to
 
 ## How Isar Works
 
-`Isar`workflow can be split into the following stages:
+Isar workflow can be split into the following stages:
  
 ###### Generation of  Buildchroot Filesystem
 
-This filesystem is used as build environment to compile custom packages. It is generated using `APT` binaries repository, selected by user in configuration file. Please refer to distro configuration chapter for more information.
+This filesystem is used as build environment to compile custom packages. It is generated using APT binaries repository, selected by user in configuration file. Please refer to distro configuration chapter for more information.
 
 ###### Custom Package Compilation
 
-During this stage `isar` processes all the custom packages selected by user and generates binary `*.deb` packages. Please refer to custom packages compilation section for more information.
+During this stage isar processes all the custom packages selected by user and generates binary _*.deb_ packages. Please refer to custom packages compilation section for more information.
 
 ###### Generation of Basic Target Filesystem
 
-This filesystem is generated in the manner as `buildchroot` using `APT` binaries repository. Please refer to distro configuration chapter for more information.
+This filesystem is generated in the manner as buildchroot using APT binaries repository. Please refer to distro configuration chapter for more information.
 
 ###### Install Custom Packages
 
-At this stage `isar` populates target filesystem by custom packages, that were built in previous stages.
+At this stage isar populates target filesystem by custom packages, that were built in previous stages.
 
 ###### Target Image Packaging
 
-`isar` can produce various target filesystem images like `ext4` or a complete SD card image. The list of images to produce is set in configuration file, please refer to image type selection section.
+Isar can produce various target filesystem images like ext4 or a complete SD card image. The list of images to produce is set in configuration file, please refer to image type selection section.
 
 ---
 
 ## General Isar Configuration
 
-`Isar` uses the following configuration files:
+Isar uses the following configuration files:
  - conf/local.conf
  - conf/bblayers.con
  
-In `local.conf` user defines the list of machines. Then `bitbake` includes respective configuration files for these machines:
+In _local.conf_ user defines the list of machines. Then bitbake includes respective configuration files for these machines:
  - conf/multiconfig/${MACHINE}.conf
 
-In machine config file user defines which distro has to be used for current machine. Then `bitbake` includes respective distro configuration file:
+In machine config file user defines which distro has to be used for current machine. Then bitbake includes respective distro configuration file:
  - conf/distro/${DISTRO}.conf
 
 ###### bblayers.conf
 
-This file contains the list of meta layers, where `bitbake` will search for recipes, classes and configuration files. By default `isar` includes the following layers:
- - `meta` - core `isar` layer which contains basic functionality.
- - `meta-isar` - demo layer intended to show `isar` features to user. Also this layer can be re-used to make custom projects.
+This file contains the list of meta layers, where bitbake will search for recipes, classes and configuration files. By default isar includes the following layers:
+ - _meta_ - core isar layer which contains basic functionality.
+ - _meta-isar_ - demo layer intended to show isar features to user. Also this layer can be re-used to make custom projects.
 
 ###### local.conf
 
