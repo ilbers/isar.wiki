@@ -360,7 +360,7 @@ The following variables are used in the recipe:
 This approach will prevent you from having multiple instances of the same license file within layer folder.
  - `PV` - application version.
  - `SRC_URI` - the link where to fetch application source. Please check bitbake user manual for supported download formats.
- - `SRC_DIR` - the folder name where application sources will be unpacked. For git repository the folder should be set to `git`. Please check bitbake user manual for supported download formats.
+ - `SRC_DIR` - the folder name where application sources will be unpacked. For git repository the folder should be set to git. Please check bitbake user manual for supported download formats.
  - `SRC_REV` - the source code revision to fetch. Please check bitbake user manual for supported download formats.
 
 The last line in the example above adds recipe to isar work chain.
