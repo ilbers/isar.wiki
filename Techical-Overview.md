@@ -19,7 +19,9 @@ There are two types of dependencies in Isar:
  - Dependency between bitbake recipes
  - Dependencies in Debian filesystem
 
+```
 NOTE: Isar doesn't manage dependencies in Debian file systems. User can only list specific Debian dependencies in recipe, so they eventually will be passed to apt-get or multistrap. Dependency installation is managed by Debian tools.
+```
 
 ### 2.2 Stamps
 
