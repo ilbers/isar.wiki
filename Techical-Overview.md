@@ -23,7 +23,7 @@ There are two types of dependencies in Isar:
 
 ### 2.2 Stamps
 
-Each task managed by bitbake use stamp to notify that it has been completed. Due to Isar supports various Debian distributions and parallel builds for multiple machines and architectures, the stamps for tasks use special suffixes that include:
+Each task managed by bitbake uses stamp to notify that it has been completed. Due to Isar supports various Debian distributions and parallel builds for multiple machines and architectures, the stamps for tasks use special suffixes that include:
  - Debian distro name
  - Architecture
  - Machine
