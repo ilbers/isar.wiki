@@ -69,7 +69,7 @@ All these steps are described in details below.
 
 As mentioned above, initial buildchroot is generated using multistrap. The bitbake recipe which is responsible for buildchroot can be found here: `meta/recipes-devtools/buildchroot/buildchroot.bb`
 
-This recipe do the following:
+This recipe implementes `do_build` task which performs the following:
 1. Generates multistrap config from template: `meta/recipes-devtools/buildchroot/files/multistrap.conf.in`
 2. Install pre/post scripts for multistrap: `meta/recipes-devtools/buildchroot/files/configscript.sh` and `meta/recipes-devtools/buildchroot/files/setup.sh`
 3. Run multistrap
@@ -82,22 +82,22 @@ The single stamp is created for each user buildchroot configuration.
 Initial target filesystem generation process is very similar to buildchroot creating, the difference is only in initial packages list.
 
 Target image recipes are the part of Isar core. There is a sample of typical Isar image that can be customized according to the user requirements: `meta-isar/recipes-core/images/isar-image-base.bb`
-Like for buildchroot, the multistrap configuration files for image can be found here: `meta-isar/recipes-core/images/files`
+Like for buildchroot, the multistrap configuration files for image can be found here: `meta-isar/recipes-core/images/files`, and it implements `do_build` task.
 
 ### 3.4 Building Custom Packages
 
 Isar provides possibility to build Debian packages from sources. This features works with Debian-like source packages, i.e. the source code tree should contain debian folder. The build process is implemented in `meta/classes/dpkg.bbclass` and consists from the following steps:
-1. Fetch source code from external link.
-2. Unpack source code to `${BUILDCHROOT_DIR}/home/build/${PN}`
-3. Switch to buildchroot using chroot command and run `build.sh` script. The `build.sh` script performs the following:
+1. Task `do_fetch`: fetch source code from external link
+2. Task `do_unpack`: unpack source code to `${BUILDCHROOT_DIR}/home/build/${PN}`
+3. Task `do_build`: switch to buildchroot using chroot command and run `build.sh` script. The `build.sh` script performs the following:
    1. Go to `/home/build/${PN}`
    2. Get list of dependencies from debian/control and install them using apt.
-   3. Ru8n dpkg-buildpackage
-4. Install successfully built packages `${BUILDCHROOT_DIR}/home/build/${PN}/*.deb` to deploy directory `${DEPLOY_DIR_DEB}`
+   3. Run dpkg-buildpackage
+4. Task `do_install`: install successfully built packages `${BUILDCHROOT_DIR}/home/build/${PN}/*.deb` to deploy directory `${DEPLOY_DIR_DEB}`
 
 ### 3.5 Populate Target Filesystem
 
-Each target image can be extended by custom packages listed in IMAGE_INSTALL variable. Populate task performs the following:
+Each target image can be extended by custom packages listed in IMAGE_INSTALL variable. Task `do_populate` performs the following:
 1. Parse IMAGE_INSTALL variable
 2. Find respective packages in `${DEPLOY_DIR_DEB}`
 3. Copy them to deb folder in dedicated target filesystem
