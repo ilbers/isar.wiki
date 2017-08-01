@@ -6,14 +6,14 @@ Isar can be shortly described as a set of bitbake recipes that implement main bu
 
 # 2 Isar Logical Components
 
-In this chapter the most important Isar components are considered in details. In this text component doesn't especially mean some self-contained single entity of something, it's just an attempt to split Isar internals by various using criteria.
+In this chapter the most important Isar components are considered in details. In this text component doesn't especially mean some self-contained single entity of something, it's just an attempt to split Isar internals by various criteria.
 
 ### 2.1 Bitbake and Recipes
 
 All the processes in Isar are started by bitbake, so it manages general build executing process. Recipes in Isar can be split in two categories:
 
  - System recipes and classes: they are responsible for setting up Debian-like infrastructure, manages Debian tools execution for package building and installation, generation root file system images
- - User recipes: custom user applications, that should be build from sources
+ - User recipes: custom user applications, that should be builе from sources
 
 There are two types of dependencies in Isar:
  - Dependency between bitbake recipes
