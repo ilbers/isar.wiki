@@ -97,7 +97,7 @@ Isar provides possibility to build Debian packages from sources. This features w
 
 ### 3.5 Populate Target Filesystem
 
-Each target image cab be extended by custom packages listed in IMAGE_INSTALL variable. Populate task performs the following:
+Each target image can be extended by custom packages listed in IMAGE_INSTALL variable. Populate task performs the following:
 1. Parse IMAGE_INSTALL variable
 2. Find respective packages in `${DEPLOY_DIR_DEB}`
 3. Copy them to deb folder in dedicated target filesystem
