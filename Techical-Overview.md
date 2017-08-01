@@ -106,5 +106,5 @@ Each target image can be extended by custom packages listed in IMAGE_INSTALL var
 ### 3.6 Generate Bootable Image
 
 This process contains the following steps:
-1. Target filesystem is packed to extfs image
+1. Task `do_ext4_image`: target filesystem is packed to extfs image
 2. wic tool generates bootable image for dedicated platform
