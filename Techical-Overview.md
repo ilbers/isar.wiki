@@ -1,14 +1,14 @@
-= 1 Introduction =
+# 1 Introduction
 
 Isar can be shortly described as a set of bitbake recipes that implement main build system logic. To simplify overall Isar understanding, this document is split into two main parts:
  - Isar logical components
  - Isar internal processes
 
-= 2 Isar Logical Components =
+# 2 Isar Logical Components
 
 In this chapter the most important Isar components are considered in details. In this text component doesn't especially mean some self-contained single entity of something, it's just an attempt to split Isar internals by various using criteria.
 
-=== 2.1 Bitbake and Recipes ===
+### 2.1 Bitbake and Recipes
 
 All the processes in Isar are started by bitbake, so it manages general build executing process. Recipes in Isar can be split in two categories:
 
