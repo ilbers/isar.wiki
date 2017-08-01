@@ -86,7 +86,7 @@ Like for buildchroot, the multistrap configuration files for image can be found 
 
 ### 3.4 Building Custom Packages
 
-Isar provides possibility to build Debian packages from sources. This features works with Debian-like source packages, i.e. the source code tree should contain debian folder. The build process consists from the following steps:
+Isar provides possibility to build Debian packages from sources. This features works with Debian-like source packages, i.e. the source code tree should contain debian folder. The build process is implemented in `meta/classes/dpkg.bbclass` and consists from the following steps:
 1. Fetch source code from external link.
 2. Unpack source code to `${BUILDCHROOT_DIR}/home/build/${PN}`
 3. Switch to buildchroot using chroot command and run `build.sh` script. The `build.sh` script performs the following:
